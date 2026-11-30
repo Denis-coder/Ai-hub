@@ -1,5 +1,5 @@
 // Вставьте URL развернутого Cloudflare Worker:
-const WORKER_URL = "https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev";
+const WORKER_URL = "https://ai-hub-api.vnddksv.workers.dev";
 const $ = (id) => document.getElementById(id);
 const KEYS = { chats: "aihub_chats_v1", token: "aihub_token_v1", system: "aihub_system_v1", theme: "aihub_theme_v1", model: "aihub_model_v1" };
 const MODELS = [
