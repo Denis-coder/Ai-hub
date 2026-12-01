@@ -5,8 +5,12 @@ const KEYS = { chats: "aihub_chats_v1", token: "aihub_token_v1", system: "aihub_
 const MODELS = [
   ["@cf/google/gemma-4-26b-a4b-it", "Gemma 4"],
   ["@cf/qwen/qwen3.8-27b", "Qwen 3.8"],
-  ["@cf/deepseek-ai/deepseek-v4.1-flash-1017", "DeepSeek V4.1 Flash"],
-  ["@cf/zai-org/glm-5.3", "GLM 5.3"]
+  ["@cf/zai-org/glm-4.7-flash", "GLM 4.7 Flash"],
+  ["@cf/openai/gpt-oss-20b", "GPT OSS 20B"],
+  ["@cf/openai/gpt-oss-120b", "GPT OSS 120B"],
+  ["@cf/meta/llama-4-scout-17b-16e-instruct", "Llama 4 Scout"],
+  ["@cf/mistralai/mistral-small-3.1-24b-instruct", "Mistral Small 3.1"],
+  ["@cf/ibm-granite/granite-4.0-h-micro", "IBM Granite 4 Micro"]
 ];
 let chats = load(KEYS.chats, []);
 let activeId = chats[0]?.id || null;
