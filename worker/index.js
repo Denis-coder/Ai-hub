@@ -33,6 +33,8 @@ export default {
     if (request.method !== "POST") return json({ error: "Используйте POST." }, 405, cors);
     if (!env.APP_ORIGIN || origin !== env.APP_ORIGIN) return json({ error: "Этот источник не разрешён." }, 403, cors);
     if (!env.APP_TOKEN) return json({ error: "На Worker не настроен APP_TOKEN." }, 500, cors);
+    const auth = request.headers.get("Authorization") || "";
+    if (auth !== `Bearer ${env.APP_TOKEN}`) return json({ error: "Неверный токен доступа Worker." }, 401, cors);
     if ((Number(request.headers.get("Content-Length") || 0)) > MAX_BODY) return json({ error: "Запрос слишком большой." }, 413, cors);
     let body;
     try { body = await request.json(); } catch { return json({ error: "Некорректный JSON." }, 400, cors); }
@@ -51,7 +53,7 @@ export default {
       const result = await env.AI.run(model, {
         messages: safeMessages,
         temperature: Math.max(0, Math.min(1.5, Number(temperature) || 0.6)),
-        max_completion_tokens: tokenLimit
+        max_tokens: tokenLimit
       });
       const answer = result?.response ?? result?.output_text ?? result?.choices?.[0]?.message?.content ?? (typeof result === "string" ? result : "");
       if (!answer) return json({ error: "Модель вернула пустой или неизвестный формат ответа." }, 502, cors);
