@@ -12,7 +12,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
     <aside class="sidebar" id="sidebar">
       <div class="brand"><div class="brand-mark">✳</div><div><b>AI Hub</b><small>твой центр нейросетей</small></div></div>
       <button class="new-chat" id="newChat">＋ Новый чат</button>
@@ -61,13 +61,13 @@
 
       <footer class="composer-wrap">
         <div class="composer">
-          <div class="attachment-list" id="attachmentList" aria-live="polite"></div>
+          <div class="attach-list" id="attachList" hidden></div>
           <textarea id="prompt" rows="1" placeholder="Напиши сообщение..." aria-label="Сообщение"></textarea>
-          <input id="fileInput" type="file" hidden multiple accept=".txt,.md,.csv,.json,.xml,.html,.log,.yaml,.yml,.js,.css,.py,.pdf,.docx,.xlsx,.png,.jpg,.jpeg,.webp">
           <div class="composer-bottom">
-            <div class="composer-tools">
-              <button class="attach-btn" id="attachBtn" type="button" aria-label="Прикрепить файлы" title="Прикрепить файлы">＋</button>
-              <span class="composer-hint">Файлы: TXT, PDF, DOCX, XLSX, CSV и изображения (распознавание текста)</span>
+            <div class="composer-left">
+              <button type="button" class="icon-btn attach-btn" id="attachBtn" title="Прикрепить файл" aria-label="Прикрепить файл">📎</button>
+              <input type="file" id="fileInput" multiple accept=".txt,.md,.js,.ts,.tsx,.jsx,.py,.json,.css,.html,.htm,.csv,.log,.xml,.yaml,.yml,.toml,.ini,.sh,.bash,.sql,.r,.go,.rs,.java,.c,.cpp,.h,.hpp,.php,.rb,.swift,.kt,.scala,.vue,.svelte,image/*" hidden>
+              <span class="composer-hint">Enter — отправить · Shift + Enter — новая строка</span>
             </div>
             <button class="send-btn" id="sendBtn" aria-label="Отправить">↑</button>
           </div>
@@ -92,10 +92,6 @@
     </section>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
-  <script src="./app.js" defer></script>
+  <script src="./app.js"></script>
 </body>
 </html>
